@@ -31,16 +31,19 @@
 
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    html,body{background:var(--bg)}
+    body{margin:0;color:var(--ink);font-family:var(--sans);
       font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
     @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+    #bgflow{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .page{position:relative;z-index:1}
     a{color:var(--accent);text-decoration:none}
     a:hover{text-decoration:underline;text-underline-offset:3px}
     ::selection{background:var(--accent);color:var(--bg)}
     .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
 
-    .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);
-      backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 80%,transparent);
+      backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:20px}
     .brand{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
     .nav-links{margin-left:auto;display:flex;gap:22px;align-items:center}
@@ -53,11 +56,19 @@
     .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     @media (max-width:680px){ .nav-links a:not(.n-pub){display:none} }
 
-    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:76px 0 60px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:76px 0 60px;position:relative}
+    .hero::before{content:"";position:absolute;left:-70px;top:-10px;width:380px;height:360px;
+      background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 18%,transparent),transparent 72%);
+      filter:blur(26px);z-index:-1;pointer-events:none}
     @media (max-width:840px){ .hero{grid-template-columns:1fr;gap:34px;padding:52px 0 44px} }
-    .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-      color:var(--accent);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-    .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block}
+    .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--accent);margin:0 0 18px;display:inline-flex;align-items:center;gap:9px;
+      border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:100px;
+      padding:5px 13px 5px 11px;background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(4px)}
+    .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);position:relative;flex:none}
+    .eyebrow .pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:pulse 2.6s ease-out infinite}
+    @keyframes pulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(3.4);opacity:0}100%{opacity:0}}
+    @media (prefers-reduced-motion:reduce){ .eyebrow .pulse::after{animation:none} }
     h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.5rem,6vw,3.6rem);
       line-height:1.04;margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance}
     .role{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 22px;letter-spacing:.02em}
@@ -71,13 +82,18 @@
     .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
 
     .figure{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--figure-bg);
-      box-shadow:0 1px 0 var(--line),0 18px 40px -30px rgba(20,24,45,.5)}
+      box-shadow:0 1px 0 var(--line),0 24px 50px -32px color-mix(in srgb,var(--accent) 55%,rgba(20,24,45,.5))}
     .figure-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;background:var(--figure-bg)}
     .figure-cap{border-top:1px solid var(--line);padding:9px 14px;font-family:var(--mono);
-      font-size:11.5px;color:var(--faint);letter-spacing:.03em;display:flex;justify-content:space-between;gap:12px}
+      font-size:11.5px;color:var(--faint);letter-spacing:.03em;display:flex;justify-content:space-between;gap:12px;
+      background:color-mix(in srgb,var(--surface) 88%,transparent)}
     .figure-cap b{color:var(--muted);font-weight:600}
 
-    section{padding:52px 0;border-top:1px solid var(--line)}
+    section{padding:52px 0;position:relative}
+    section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+      background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 55%,transparent),var(--line) 45%,transparent)}
+    section::after{content:"";position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;
+      background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
     .sec-head{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
       color:var(--muted);margin:0 0 26px;display:flex;align-items:center;gap:12px}
     .sec-head::before{content:"";width:22px;height:1px;background:var(--accent)}
@@ -90,7 +106,8 @@
     .interests{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
       border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:26px;max-width:var(--measure)}
     @media (max-width:620px){ .interests{grid-template-columns:1fr} }
-    .interest{background:var(--surface);padding:18px 20px}
+    .interest{background:var(--surface);padding:18px 20px;transition:background .18s}
+    .interest:hover{background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
     .interest h3{font-family:var(--sans);font-size:.95rem;font-weight:650;margin:0 0 5px;color:var(--ink)}
     .interest p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.55}
 
@@ -109,7 +126,8 @@
     .pub-badge{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--muted);
       border:1px solid var(--line);border-radius:4px;padding:6px 4px;text-align:center;
       text-transform:uppercase;background:var(--surface);line-height:1.5}
-    .pub-badge.hot{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+    .pub-badge.hot{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));
+      background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
     .pub h3{font-family:var(--serif);font-weight:600;font-size:1.14rem;line-height:1.3;margin:0 0 6px}
     .pub .authors{font-size:.94rem;color:var(--muted);margin:0 0 4px}
     .pub .authors .me{color:var(--ink);font-weight:650;border-bottom:1.5px solid var(--accent)}
@@ -130,193 +148,197 @@
     .contact-lede{max-width:var(--measure);font-size:1.05rem}
     .contact-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 
-    footer{border-top:1px solid var(--line);padding:30px 0 46px}
+    footer{border-top:1px solid var(--line);padding:30px 0 46px;position:relative}
     .foot{max-width:var(--maxw);margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;
       flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.03em}
   </style>
 </head>
 <body>
-  <nav class="nav">
-    <div class="nav-inner">
-      <span class="brand">Kuanyen&nbsp;Liu</span>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#publications" class="n-pub">Publications</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-        <button class="toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
-      </div>
-    </div>
-  </nav>
+  <canvas id="bgflow" aria-hidden="true"></canvas>
 
-  <div class="wrap">
-    <header class="hero">
-      <div>
-        <p class="eyebrow">PhD Applicant · Fall 2027</p>
-        <h1>Kuanyen Liu</h1>
-        <p class="role">M.S. Student · UIUC · Reinforcement Learning &amp; LLM Reasoning</p>
-        <p class="lede">
-          I work at the intersection of <strong>reinforcement learning</strong> and
-          <strong>large language models</strong> — using the priors inside pretrained models to
-          guide agents that <span class="soft">reason, explore, and decide more efficiently.</span>
+  <div class="page">
+    <nav class="nav">
+      <div class="nav-inner">
+        <span class="brand">Kuanyen&nbsp;Liu</span>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a href="#publications" class="n-pub">Publications</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+          <button class="toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">◐</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <header class="hero">
+        <div>
+          <p class="eyebrow"><span class="pulse"></span>PhD Applicant · Fall 2027</p>
+          <h1>Kuanyen Liu</h1>
+          <p class="role">M.S. Student · UIUC · Reinforcement Learning &amp; LLM Reasoning</p>
+          <p class="lede">
+            I work at the intersection of <strong>reinforcement learning</strong> and
+            <strong>large language models</strong> — using the priors inside pretrained models to
+            guide agents that <span class="soft">reason, explore, and decide more efficiently.</span>
+          </p>
+          <div class="links">
+            <a class="chip" href="mailto:kuanyen2@illinois.edu"><span class="dot"></span>Email</a>
+            <a class="chip" href="https://scholar.google.com/citations?user=B14SCZkAAAAJ">Google&nbsp;Scholar</a>
+            <a class="chip" href="#">CV</a>
+            <a class="chip" href="#">GitHub</a>
+          </div>
+        </div>
+
+        <figure class="figure">
+          <img class="figure-photo" src="photo.jpg" width="1080" height="1440"
+               alt="Kuanyen Liu holding the &#22823;&#36039;&#26479; runner-up trophy on a badminton court">
+          <figcaption class="figure-cap">
+            <span><b>&#22823;&#36039;&#26479;</b> · runner-up</span>
+            <span>2026</span>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section id="about">
+        <p class="sec-head">About</p>
+        <div class="prose">
+          <p>
+            I am a master's student at the <strong>University of Illinois Urbana-Champaign (UIUC)</strong>,
+            working on <strong>reinforcement learning</strong> and <strong>reasoning in large language
+            models</strong>. I completed my undergraduate studies at
+            <strong>National Yang Ming Chiao Tung University (NYCU)</strong>, where I worked with
+            Prof. I-Chen Wu on imitation learning and LLM-guided reinforcement learning.
+          </p>
+          <p>
+            I am broadly interested in how the knowledge inside pretrained models can make
+            decision-making agents more sample-efficient and more reliable. I am applying to
+            <strong>PhD programs for Fall 2027</strong>.
+          </p>
+          <p>
+            Away from research, I play <strong>badminton</strong> competitively — I was runner-up at
+            the national <strong>&#22823;&#36039;&#26479;</strong> collegiate tournament.
+          </p>
+        </div>
+
+        <div class="interests">
+          <div class="interest">
+            <h3>Reinforcement Learning</h3>
+            <p>Online RL, imitation learning, and preference optimization for control and decision-making.</p>
+          </div>
+          <div class="interest">
+            <h3>LLM Reasoning</h3>
+            <p>Understanding and improving how large language models reason and plan.</p>
+          </div>
+          <div class="interest">
+            <h3>LLM-Guided Decisions</h3>
+            <p>Using pretrained models as latent action priors to guide online policy optimization.</p>
+          </div>
+          <div class="interest">
+            <h3>Preference &amp; Imitation</h3>
+            <p>Learning from demonstrations and preferences without adversarial training or reference models.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="news">
+        <p class="sec-head">News</p>
+        <div class="news">
+          <div class="news-row">
+            <time>2026 · 06</time>
+            <p><strong>LaGO</strong> was accepted to the <strong>ICML 2026 Workshop on Large Language Models for Planning (LM4Plan)</strong>.</p>
+          </div>
+          <div class="news-row">
+            <time>2025 · 12</time>
+            <p>Presented <strong>POIL</strong> at <strong>ACML 2025</strong> in Taipei, Taiwan.</p>
+          </div>
+          <div class="news-row">
+            <time>2025 · 09</time>
+            <p><strong>POIL</strong> was accepted to <strong>ACML 2025</strong> (17th Asian Conference on Machine Learning).</p>
+          </div>
+          <div class="news-row">
+            <time>2026</time>
+            <p>Runner-up (2nd place) at the national <strong>&#22823;&#36039;&#26479;</strong> collegiate badminton tournament.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications">
+        <p class="sec-head">Publications</p>
+        <div class="pubs">
+          <article class="pub">
+            <div class="pub-badge hot">2026<br>ICML<br>WS</div>
+            <div>
+              <h3>LaGO: Latent Action Guidance for Online Reinforcement Learning</h3>
+              <p class="authors"><span class="me">Kuanyen Liu</span>, Ren-Jyun Huang, Ti-Rong Wu</p>
+              <p class="venue"><em>ICML 2026 Workshop on LLMs for Planning (LM4Plan)</em> · arXiv:2606.24669</p>
+              <div class="pub-links">
+                <a class="plink" href="https://arxiv.org/abs/2606.24669">arXiv</a>
+                <a class="plink" href="https://arxiv.org/pdf/2606.24669">PDF</a>
+                <a class="plink" href="#">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub">
+            <div class="pub-badge">2025<br>ACML</div>
+            <div>
+              <h3>POIL: Preference Optimization for Imitation Learning</h3>
+              <p class="authors"><span class="me">Kuanyen Liu</span>, Ren-Jyun Huang, Chang-Chih Meng, I-Chen Wu</p>
+              <p class="venue"><em>17th Asian Conference on Machine Learning (ACML 2025)</em> · Taipei, Taiwan</p>
+              <div class="pub-links">
+                <a class="plink" href="https://openreview.net/forum?id=ufhrQG5xie">OpenReview</a>
+                <a class="plink" href="https://openreview.net/pdf?id=838CdGebn4">PDF</a>
+                <a class="plink" href="#">Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="education">
+        <p class="sec-head">Education</p>
+        <div class="edu">
+          <div class="edu-row">
+            <div>
+              <h3>M.S. — University of Illinois Urbana-Champaign</h3>
+              <p class="where">Reinforcement learning &amp; LLM reasoning</p>
+            </div>
+            <span class="when">2025 — Present</span>
+          </div>
+          <div class="edu-row">
+            <div>
+              <h3>B.S. — National Yang Ming Chiao Tung University</h3>
+              <p class="where">Computer Science · research with Prof. I-Chen Wu</p>
+            </div>
+            <span class="when">2022 — 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <p class="sec-head">Contact</p>
+        <h2>Let's talk about RL and reasoning.</h2>
+        <p class="prose contact-lede">
+          I am applying to PhD programs for Fall 2027 and always happy to discuss research.
+          The fastest way to reach me is email.
         </p>
-        <div class="links">
-          <a class="chip" href="mailto:kuanyen2@illinois.edu"><span class="dot"></span>Email</a>
+        <div class="contact-grid">
+          <a class="chip" href="mailto:kuanyen2@illinois.edu"><span class="dot"></span>kuanyen2@illinois.edu</a>
           <a class="chip" href="https://scholar.google.com/citations?user=B14SCZkAAAAJ">Google&nbsp;Scholar</a>
-          <a class="chip" href="#">CV</a>
           <a class="chip" href="#">GitHub</a>
+          <a class="chip" href="#">CV</a>
         </div>
-      </div>
-
-      <figure class="figure">
-        <img class="figure-photo" src="photo.jpg" width="1080" height="1440"
-             alt="Kuanyen Liu holding the &#22823;&#36039;&#26479; runner-up trophy on a badminton court">
-        <figcaption class="figure-cap">
-          <span><b>&#22823;&#36039;&#26479;</b> · runner-up</span>
-          <span>2026</span>
-        </figcaption>
-      </figure>
-    </header>
-
-    <section id="about">
-      <p class="sec-head">About</p>
-      <div class="prose">
-        <p>
-          I am a master's student at the <strong>University of Illinois Urbana-Champaign (UIUC)</strong>,
-          working on <strong>reinforcement learning</strong> and <strong>reasoning in large language
-          models</strong>. I completed my undergraduate studies at
-          <strong>National Yang Ming Chiao Tung University (NYCU)</strong>, where I worked with
-          Prof. I-Chen Wu on imitation learning and LLM-guided reinforcement learning.
-        </p>
-        <p>
-          I am broadly interested in how the knowledge inside pretrained models can make
-          decision-making agents more sample-efficient and more reliable. I am applying to
-          <strong>PhD programs for Fall 2027</strong>.
-        </p>
-        <p>
-          Away from research, I play <strong>badminton</strong> competitively — I was runner-up at
-          the national <strong>&#22823;&#36039;&#26479;</strong> collegiate tournament.
-        </p>
-      </div>
-
-      <div class="interests">
-        <div class="interest">
-          <h3>Reinforcement Learning</h3>
-          <p>Online RL, imitation learning, and preference optimization for control and decision-making.</p>
-        </div>
-        <div class="interest">
-          <h3>LLM Reasoning</h3>
-          <p>Understanding and improving how large language models reason and plan.</p>
-        </div>
-        <div class="interest">
-          <h3>LLM-Guided Decisions</h3>
-          <p>Using pretrained models as latent action priors to guide online policy optimization.</p>
-        </div>
-        <div class="interest">
-          <h3>Preference &amp; Imitation</h3>
-          <p>Learning from demonstrations and preferences without adversarial training or reference models.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="news">
-      <p class="sec-head">News</p>
-      <div class="news">
-        <div class="news-row">
-          <time>2026 · 06</time>
-          <p><strong>LaGO</strong> was accepted to the <strong>ICML 2026 Workshop on Large Language Models for Planning (LM4Plan)</strong>.</p>
-        </div>
-        <div class="news-row">
-          <time>2025 · 12</time>
-          <p>Presented <strong>POIL</strong> at <strong>ACML 2025</strong> in Taipei, Taiwan.</p>
-        </div>
-        <div class="news-row">
-          <time>2025 · 09</time>
-          <p><strong>POIL</strong> was accepted to <strong>ACML 2025</strong> (17th Asian Conference on Machine Learning).</p>
-        </div>
-        <div class="news-row">
-          <time>2026</time>
-          <p>Runner-up (2nd place) at the national <strong>&#22823;&#36039;&#26479;</strong> collegiate badminton tournament.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="publications">
-      <p class="sec-head">Publications</p>
-      <div class="pubs">
-        <article class="pub">
-          <div class="pub-badge hot">2026<br>ICML<br>WS</div>
-          <div>
-            <h3>LaGO: Latent Action Guidance for Online Reinforcement Learning</h3>
-            <p class="authors"><span class="me">Kuanyen Liu</span>, Ren-Jyun Huang, Ti-Rong Wu</p>
-            <p class="venue"><em>ICML 2026 Workshop on LLMs for Planning (LM4Plan)</em> · arXiv:2606.24669</p>
-            <div class="pub-links">
-              <a class="plink" href="https://arxiv.org/abs/2606.24669">arXiv</a>
-              <a class="plink" href="https://arxiv.org/pdf/2606.24669">PDF</a>
-              <a class="plink" href="#">Code</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="pub">
-          <div class="pub-badge">2025<br>ACML</div>
-          <div>
-            <h3>POIL: Preference Optimization for Imitation Learning</h3>
-            <p class="authors"><span class="me">Kuanyen Liu</span>, Ren-Jyun Huang, Chang-Chih Meng, I-Chen Wu</p>
-            <p class="venue"><em>17th Asian Conference on Machine Learning (ACML 2025)</em> · Taipei, Taiwan</p>
-            <div class="pub-links">
-              <a class="plink" href="https://openreview.net/forum?id=ufhrQG5xie">OpenReview</a>
-              <a class="plink" href="https://openreview.net/pdf?id=838CdGebn4">PDF</a>
-              <a class="plink" href="#">Code</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="education">
-      <p class="sec-head">Education</p>
-      <div class="edu">
-        <div class="edu-row">
-          <div>
-            <h3>M.S. — University of Illinois Urbana-Champaign</h3>
-            <p class="where">Reinforcement learning &amp; LLM reasoning</p>
-          </div>
-          <span class="when">2025 — Present</span>
-        </div>
-        <div class="edu-row">
-          <div>
-            <h3>B.S. — National Yang Ming Chiao Tung University</h3>
-            <p class="where">Computer Science · research with Prof. I-Chen Wu</p>
-          </div>
-          <span class="when">2022 — 2026</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <p class="sec-head">Contact</p>
-      <h2>Let's talk about RL and reasoning.</h2>
-      <p class="prose contact-lede">
-        I am applying to PhD programs for Fall 2027 and always happy to discuss research.
-        The fastest way to reach me is email.
-      </p>
-      <div class="contact-grid">
-        <a class="chip" href="mailto:kuanyen2@illinois.edu"><span class="dot"></span>kuanyen2@illinois.edu</a>
-        <a class="chip" href="https://scholar.google.com/citations?user=B14SCZkAAAAJ">Google&nbsp;Scholar</a>
-        <a class="chip" href="#">GitHub</a>
-        <a class="chip" href="#">CV</a>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <div class="foot">
-      <span>© 2026 Kuanyen Liu</span>
-      <span>Urbana-Champaign, IL · updated 2026</span>
+      </section>
     </div>
-  </footer>
+
+    <footer>
+      <div class="foot">
+        <span>© 2026 Kuanyen Liu</span>
+        <span>Urbana-Champaign, IL · updated 2026</span>
+      </div>
+    </footer>
+  </div>
 
   <script>
   (function(){
@@ -328,7 +350,70 @@
     }
     btn.addEventListener('click',function(){
       root.setAttribute('data-theme', current()==='dark'?'light':'dark');
+      readColors(); paintBase();
     });
+
+    var cv=document.getElementById('bgflow');
+    var ctx=cv.getContext('2d');
+    var W=0,H=0,DPR=1,parts=[],accent='#3a46c4',bg='#f6f7f9';
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    function readColors(){
+      var cs=getComputedStyle(root);
+      accent=(cs.getPropertyValue('--accent')||'').trim()||accent;
+      bg=(cs.getPropertyValue('--bg')||'').trim()||bg;
+    }
+    function paintBase(){ ctx.globalAlpha=1; ctx.fillStyle=bg; ctx.fillRect(0,0,W,H); }
+
+    function resize(){
+      DPR=Math.min(2,window.devicePixelRatio||1);
+      W=window.innerWidth; H=window.innerHeight;
+      cv.width=Math.max(1,Math.floor(W*DPR)); cv.height=Math.max(1,Math.floor(H*DPR));
+      cv.style.width=W+'px'; cv.style.height=H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      paintBase(); seed();
+      if(reduce) renderStatic();
+    }
+    function seed(){
+      var n=Math.min(240,Math.max(40,Math.floor(W*H/9000)));
+      parts=[];
+      for(var i=0;i<n;i++) parts.push(mk());
+    }
+    function mk(){ return {x:Math.random()*W,y:Math.random()*H,life:0,max:150+Math.random()*230,node:Math.random()<0.14}; }
+    function field(x,y,t){
+      var s=0.0016;
+      return (Math.sin(x*s+t)+Math.cos(y*s*1.25-t*0.7)+Math.sin((x+y)*s*0.7+t*1.3))*1.15;
+    }
+    function step(t){
+      ctx.globalAlpha=0.045; ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      ctx.lineCap='round'; ctx.lineWidth=1.0; ctx.strokeStyle=accent; ctx.fillStyle=accent;
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i], a=field(p.x,p.y,t);
+        var nx=p.x+Math.cos(a)*1.6, ny=p.y+Math.sin(a)*1.6;
+        ctx.globalAlpha=0.13;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(nx,ny); ctx.stroke();
+        if(p.node && p.life%16===0){
+          ctx.globalAlpha=0.22; ctx.beginPath(); ctx.arc(nx,ny,1.4,0,6.2832); ctx.fill();
+        }
+        p.x=nx; p.y=ny; p.life++;
+        if(p.x<-6||p.x>W+6||p.y<-6||p.y>H+6||p.life>p.max){
+          var f=mk(); p.x=f.x; p.y=f.y; p.life=0; p.max=f.max; p.node=f.node;
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+    function renderStatic(){ for(var k=0;k<320;k++) step(k*0.02+0.4); }
+
+    var t0=null;
+    function loop(ts){ if(t0==null) t0=ts; step((ts-t0)*0.00006+0.4); requestAnimationFrame(loop); }
+
+    readColors();
+    window.addEventListener('resize',resize);
+    resize();
+    if(!reduce) requestAnimationFrame(loop);
+
+    window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',function(){readColors();paintBase();});
+    new MutationObserver(function(){readColors();paintBase();}).observe(root,{attributes:true,attributeFilter:['data-theme']});
   })();
   </script>
 </body>
