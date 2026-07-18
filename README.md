@@ -43,7 +43,7 @@ Open `index.html` and search for each item:
 Everything else (name, email, both papers, ACML/ICML venues, UIUC 2025–present, NYCU 2022–2026, badminton 2026) is already filled in with your real info.
 
 ### Optional additions
-- **Photo:** add `<img src="me.jpg" alt="Kuanyen Liu" style="width:100%;border-radius:8px">` inside the hero, or replace the animated figure card.
+- **Change the hero photo:** replace `photo.jpg` in the repo (keep it portrait, roughly 3:4). Adjust the framing via `object-position` on `.figure-photo` in the CSS.
 - **Twitter / LinkedIn:** copy a `<a class="chip" href="...">` line in the Contact section.
 - **Custom domain:** add a `CNAME` file with your domain, then set the DNS record per GitHub's docs.
 
@@ -51,4 +51,4 @@ Everything else (name, email, both papers, ACML/ICML venues, UIUC 2025–present
 
 ## Design notes
 - Accent color lives in the `--accent` CSS variable (top of the `<style>` block) — one value for light, one for dark. Change both to re-theme the whole site.
-- The animated figure ("latent action trajectories") is a small `<canvas>` script at the bottom; it respects `prefers-reduced-motion` and is purely decorative — safe to delete if you prefer a static page.
+- The hero photo (`photo.jpg`) sits in a framed card (`.figure`); its caption is the two `<span>`s inside `.figure-cap`. Swap the file to change the photo.
